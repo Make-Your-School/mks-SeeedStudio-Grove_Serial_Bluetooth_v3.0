@@ -1,4 +1,5 @@
-// Einfacher Test: Sende Daten des Seriellen-Ports an das Bluetooth module
+// Beispiel um das Bluetooth Modul zu konfigurieren.
+// für eine Anleitung schaue in die readme.md Datei.
 
 #include <SoftwareSerial.h>
 
