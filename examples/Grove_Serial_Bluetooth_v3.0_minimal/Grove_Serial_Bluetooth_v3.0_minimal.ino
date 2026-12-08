@@ -14,7 +14,7 @@ SoftwareSerial Bluetooth(RxD, TxD);
 char command = '0';
 
 void setup() {
-    Serial.begin(9600);
+    Serial.begin(115200);
 
     pinMode(RxD, INPUT);
     pinMode(TxD, OUTPUT);

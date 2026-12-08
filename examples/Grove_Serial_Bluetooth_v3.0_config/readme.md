@@ -8,5 +8,5 @@ Alles aus dem Seriellen Monitor wird an das Bluetooth Modul gesendet und umgekeh
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - hier kannst du Befehle an das Modul senden und siehst die Antworten

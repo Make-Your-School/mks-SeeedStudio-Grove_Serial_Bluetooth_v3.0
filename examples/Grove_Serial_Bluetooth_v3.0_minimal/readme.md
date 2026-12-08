@@ -8,5 +8,5 @@ Ein einfacher Test: Daten werden zwischen Computer und Bluetooth Modul weitergel
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - was du hier sendest, geht an das Modul - was das Modul empfängt, erscheint hier
