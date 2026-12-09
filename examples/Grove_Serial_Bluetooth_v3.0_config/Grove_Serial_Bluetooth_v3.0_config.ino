@@ -17,7 +17,7 @@ const int puffergroesse = 32;
 char puffer[puffergroesse];
 int pufferAnzahl = 0;
 // so lange warten wir nach dem letzten Zeichen, bevor wir senden (in Millisekunden)
-const unsigned long pauseVorSenden = 250;
+const unsigned long pauseVorSenden = 1500;
 unsigned long letztesZeichenZeit = 0;
 
 void setup() {
