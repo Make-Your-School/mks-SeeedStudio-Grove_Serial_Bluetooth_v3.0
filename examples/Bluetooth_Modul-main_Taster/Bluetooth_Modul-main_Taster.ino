@@ -1,5 +1,6 @@
 // Beispiel um den Zustand eines Tasters per Bluetooth zu senden.
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-SeeedStudio-Grove_Serial_Bluetooth_v3.0
 
 #include <SoftwareSerial.h>
 
