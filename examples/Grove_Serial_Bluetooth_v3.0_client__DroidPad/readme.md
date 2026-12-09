@@ -1,7 +1,5 @@
 # Bluetooth - LED mit DroidPad schalten
 
-> **Hinweis:** dieses Beispiel wurde noch nicht mit den Bluetooth Modulen getestet.
-
 Mit der [kostenfreien OpenSource App **DroidPad**](https://github.com/UmerCodez/DroidPad/) schaltest du die
 eingebaute LED des Arduino. Die App zeigt den Zustand der LED an.
 
