@@ -11,6 +11,15 @@ const int txPin = 7;
 // Bluetooth Modul an D6 auf dem Grove Shield anschließen
 SoftwareSerial bluetooth(rxPin, txPin);
 
+// Das Modul versteht einen Befehl nur, wenn er am Stück ankommt.
+// Darum sammeln wir die Zeichen vom Computer und schicken sie dann alle zusammen.
+const int puffergroesse = 32;
+char puffer[puffergroesse];
+int pufferAnzahl = 0;
+// so lange warten wir nach dem letzten Zeichen, bevor wir senden (in Millisekunden)
+const unsigned long pauseVorSenden = 250;
+unsigned long letztesZeichenZeit = 0;
+
 void setup() {
     delay(500);
     Serial.begin(115200);
@@ -36,8 +45,29 @@ void loop() {
         Serial.write(bluetooth.read());
     }
 
-    // Daten vom Computer (Seriellen Monitor) an das Bluetooth-Modul weiterleiten
-    if (Serial.available()) {
-        bluetooth.write(Serial.read());
+    // Zeichen vom Computer (Seriellen Monitor) sammeln
+    while (Serial.available()) {
+        char zeichen = Serial.read();
+        letztesZeichenZeit = millis();
+        if (zeichen == '\n' || zeichen == '\r') {
+            // Zeilenende: der Befehl ist fertig. Das Zeichen selbst schicken wir nicht mit
+            sendePuffer();
+        } else if (pufferAnzahl < puffergroesse) {
+            puffer[pufferAnzahl] = zeichen;
+            pufferAnzahl++;
+        }
+    }
+
+    // kommt längere Zeit nichts mehr, ist der Befehl fertig (z.B. "No line ending")
+    if (pufferAnzahl > 0 && (millis() - letztesZeichenZeit) > pauseVorSenden) {
+        sendePuffer();
+    }
+}
+
+// schicke alle gesammelten Zeichen auf einmal an das Bluetooth-Modul
+void sendePuffer() {
+    if (pufferAnzahl > 0) {
+        bluetooth.write(puffer, pufferAnzahl);
+        pufferAnzahl = 0;
     }
 }
