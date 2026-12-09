@@ -25,7 +25,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_Serial_Bluetooth_v3.0_main_Taster.ino");
+    Serial.println("Bluetooth_Modul-main_Taster.ino");
 
     pinMode(tasterPin, INPUT);
     pinMode(rxPin, INPUT);

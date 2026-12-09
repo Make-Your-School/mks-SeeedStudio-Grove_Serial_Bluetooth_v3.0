@@ -23,7 +23,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_Serial_Bluetooth_v3.0_client__DroidPad.ino");
+    Serial.println("Bluetooth_Modul_client-DroidPad.ino");
 
     pinMode(rxPin, INPUT);
     pinMode(txPin, OUTPUT);

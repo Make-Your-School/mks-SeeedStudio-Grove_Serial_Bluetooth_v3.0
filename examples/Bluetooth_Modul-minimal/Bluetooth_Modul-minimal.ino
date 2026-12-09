@@ -1,4 +1,4 @@
-// Beispiel um eine LED über Bluetooth zu schalten.
+// minimal Test für das Bluetooth Modul: sende AT und zeige die Antwort.
 // für eine Anleitung schaue in die readme.md Datei.
 
 #include <SoftwareSerial.h>
@@ -7,8 +7,6 @@
 const int rxPin = 6;
 // auf diesem Pin sendet der Arduino Daten an das Bluetooth-Modul (T = transmit)
 const int txPin = 7;
-// die LED, die auf dem Arduino fest verbaut ist
-const int ledPin = LED_BUILTIN;
 
 // Bluetooth Modul an D6 auf dem Grove Shield anschließen
 SoftwareSerial bluetooth(rxPin, txPin);
@@ -23,37 +21,22 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_Serial_Bluetooth_v3.0_client_LED.ino");
+    Serial.println("Bluetooth_Modul-minimal.ino");
 
     pinMode(rxPin, INPUT);
     pinMode(txPin, OUTPUT);
-    pinMode(ledPin, OUTPUT);
     // die Geschwindigkeit des Bluetooth-Moduls
     bluetooth.begin(9600);
+    delay(500);
+
+    // frage das Modul, ob es da ist. Es antwortet mit OK
+    Serial.println("sende: AT");
+    bluetooth.print("AT");
 }
 
 void loop() {
-    // wenn neue Daten angekommen sind ...
-    if (!bluetooth.available()) {
-        return;
-    }
-
-    // lese ein Zeichen
-    char befehl = bluetooth.read();
-    if (befehl == '\n' || befehl == '\r') {
-        // Zeilenende: das ignorieren wir
-        return;
-    }
-    Serial.print("Befehl:");
-    Serial.println(befehl);
-
-    if (befehl == '1') {
-        // bei einer 1: LED anschalten
-        digitalWrite(ledPin, HIGH);
-        Serial.println("LED an");
-    } else {
-        // bei jedem anderen Zeichen: LED ausschalten
-        digitalWrite(ledPin, LOW);
-        Serial.println("LED aus");
+    // zeige alles was das Bluetooth-Modul sendet im Seriellen Monitor
+    if (bluetooth.available()) {
+        Serial.write(bluetooth.read());
     }
 }

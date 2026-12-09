@@ -30,7 +30,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Grove_Serial_Bluetooth_v3.0_config.ino");
+    Serial.println("Bluetooth_Modul-config.ino");
 
     pinMode(rxPin, INPUT);
     pinMode(txPin, OUTPUT);
